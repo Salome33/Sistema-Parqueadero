@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controllers.OperarioDashboardController">
+
+    <!-- HEADER -->
+    <top>
+        <VBox style="-fx-background-color: #2c3e50;">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label text="🅿️ Sistema de Parqueadero"
+                       style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUsuario" text="Usuario: --"
+                       style="-fx-text-fill: white; -fx-font-size: 14;"/>
+                <Button text="Cerrar Sesión" onAction="#handleCerrarSesion"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 0 15 15 15;">
+                <Label fx:id="lblEspaciosOcupados" text="0 / 50 espacios ocupados"
+                       style="-fx-text-fill: #ecf0f1; -fx-font-size: 16; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #ecf0f1;">
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                <Label text="📝 Registrar Entrada de Vehículo"
+                       style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                <Separator/>
+
+                <GridPane hgap="15" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100" prefWidth="100"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="100" prefWidth="100"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- PLACA -->
+                    <Label text="Placa:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtPlaca" promptText="Ej: ABC123"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"
+                               style="-fx-font-size: 14;"/>
+
+                    <!-- TIPO -->
+                    <Label text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                           style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="cmbTipoVehiculo" promptText="Seleccione tipo"
+                              GridPane.columnIndex="3" GridPane.rowIndex="0"
+                              prefWidth="200" style="-fx-font-size: 14;"/>
+
+                    <!-- MARCA -->
+                    <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtMarca" promptText="Ej: Toyota"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"
+                               style="-fx-font-size: 14;"/>
+
+                    <!-- PROPIETARIO -->
+                    <Label text="Propietario:" GridPane.columnIndex="2" GridPane.rowIndex="1"
+                           style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtPropietario" promptText="Nombre del propietario"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"
+                               style="-fx-font-size: 14;"/>
+                </GridPane>
+
+                <!-- BOTONES -->
+                <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                    <Button text="✓ Registrar Entrada" onAction="#handleRegistrarEntrada"
+                            prefWidth="150" prefHeight="35"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;"/>
+                    <Button text="Limpiar" onAction="#handleLimpiar"
+                            prefWidth="100" prefHeight="35"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- MENSAJE -->
+                <Label fx:id="lblMensaje" text="Listo para registrar vehículos"
+                       style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+
+            <!-- TABLA DE VEHÍCULOS DENTRO -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🚗 Vehículos Dentro del Parqueadero"
+                           style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Refrescar" onAction="#handleRefrescar"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <Separator/>
+
+                <TableView fx:id="tableVehiculosDentro" prefHeight="300" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colPlaca" text="Placa" prefWidth="100"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                        <TableColumn fx:id="colMarca" text="Marca" prefWidth="120"/>
+                        <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="200"/>
+                        <TableColumn fx:id="colHoraEntrada" text="Hora Entrada" prefWidth="150"/>
+                        <TableColumn fx:id="colTiempoTranscurrido" text="Tiempo Transcurrido" prefWidth="180"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay vehículos en el parqueadero"/>
+                    </placeholder>
+                </TableView>
+
+                <!-- BOTONES DE ACCIÓN -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="✓ Registrar Salida" onAction="#handleRegistrarSalida"
+                            prefWidth="150" prefHeight="35"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;"/>
+                    <Button text="✗ Anular Registro" onAction="#handleAnular"
+                            prefWidth="150" prefHeight="35"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox style="-fx-background-color: #34495e; -fx-padding: 10;" alignment="CENTER">
+            <Label text="© 2024 Sistema de Parqueadero - Dashboard Operario"
+                   style="-fx-text-fill: white; -fx-font-size: 10;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
